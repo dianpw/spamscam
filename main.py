@@ -3,7 +3,12 @@ from __future__ import annotations
 import math
 import re
 import shutil
+import sys
 import time
+
+for _stream in (sys.stdout, sys.stderr):
+    if hasattr(_stream, "reconfigure"):
+        _stream.reconfigure(encoding="utf-8", errors="replace")
 
 from rich.console import Console
 from rich.text import Text
@@ -14,6 +19,17 @@ from provider.indosaku_provider import send_otp as indosaku_send_otp
 from provider.kredione_provider import send_otp as kredione_send_otp
 from provider.rc_provider import send_otp as rc_send_otp
 from provider.kreditnavigator_provider import send_otp as kreditnavigator_send_otp
+from provider.uangpintar_provider import send_otp as uangpintar_send_otp
+from provider.maucash_provider import send_otp as maucash_send_otp
+from provider.kredito_provider import send_otp as kredito_send_otp
+from provider.kredinesia_provider import send_otp as kredinesia_send_otp
+from provider.pinjamindo_provider import send_otp as pinjamindo_send_otp
+from provider.bocil_provider import send_otp as bocil_send_otp
+from provider.ktakilat_provider import send_otp as ktakilat_send_otp
+from provider.duitqu_provider import send_otp as duitqu_send_otp
+from provider.cairin_provider import send_otp as cairin_send_otp
+from provider.jtcl_provider import send_otp as jtcl_send_otp
+from provider.pinhome_provider import send_otp as pinhome_send_otp
 
 COOLDOWN_SECONDS = 62
 
@@ -23,6 +39,17 @@ PROVIDERS: list[tuple[str, object]] = [
     ("KrediOne",         kredione_send_otp),
     ("RupiahCepat",      rc_send_otp),
     ("KreditNavigator",  kreditnavigator_send_otp),
+    ("UangPintar",       uangpintar_send_otp),
+    ("Maucash",          maucash_send_otp),
+    ("Kredito",          kredito_send_otp),
+    ("Kredinesia",       kredinesia_send_otp),
+    ("Pinjamindo",       pinjamindo_send_otp),
+    ("Bocil",            bocil_send_otp),
+    ("KtaKilat",         ktakilat_send_otp),
+    ("DuitQu",           duitqu_send_otp),
+    ("Cairin",           cairin_send_otp),
+    ("JTCL",             jtcl_send_otp),
+    ("Pinhome",          pinhome_send_otp),
 ]
 
 _BLOCK_GLYPHS: dict[str, tuple[str, ...]] = {

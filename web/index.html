@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="referrer" content="no-referrer">
+<title>SpamScam · OTP</title>
+<link rel="stylesheet" href="/app.css">
+<link rel="icon" href="data:,">
+</head>
+<body>
+<main class="wrap">
+  <header class="head">
+    <h1>SPAMSCAM</h1>
+    <p class="sub">Multi-provider · Rotating cycle · Auto cooldown</p>
+  </header>
+
+  <form id="form" class="card" autocomplete="off">
+    <div class="field">
+      <label for="phone">Nomor HP</label>
+      <input id="phone" name="phone" inputmode="tel" placeholder="08xxxxxxxxxx" pattern="[0-9+ ]{9,18}" maxlength="18" required>
+    </div>
+    <div class="field">
+      <label for="count">Jumlah siklus</label>
+      <input id="count" name="count" type="number" min="1" max="100" value="1" required>
+    </div>
+    <div class="actions">
+      <button id="start" type="submit">Mulai</button>
+      <button id="stop" type="button" class="ghost" disabled>Hentikan</button>
+    </div>
+    <p id="notice" class="notice" role="status" aria-live="polite"></p>
+  </form>
+
+  <section class="card">
+    <div class="statusbar">
+      <span id="dot" class="dot idle"></span>
+      <span id="phase">Idle</span>
+      <span id="cooldown" class="cooldown"></span>
+    </div>
+    <ol id="log" class="log" aria-live="polite"></ol>
+  </section>
+
+  <footer class="foot">
+    <span>noindex · akses via Cloudflare Tunnel</span>
+  </footer>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>

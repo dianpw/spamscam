@@ -1,5 +1,5 @@
 requests
-pycryptodome
+pycryptodomex
 rich
-opencv-python
+opencv-python-headless
 numpy

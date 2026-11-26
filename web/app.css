@@ -1,0 +1,162 @@
+:root {
+  --bg: #0b1020;
+  --card: #121a33;
+  --border: #22305c;
+  --fg: #e8ecf8;
+  --muted: #9fb0d8;
+  --ok: #3ddc97;
+  --bad: #ff6b6b;
+  --warn: #ffc857;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+.wrap {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 3rem;
+}
+
+.head h1 {
+  margin: 0;
+  font-size: 1.6rem;
+  letter-spacing: 0.18em;
+}
+
+.sub {
+  margin: 0.35rem 0 1.5rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.card {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--card);
+  padding: 1.25rem;
+  margin-bottom: 1rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-bottom: 0.9rem;
+}
+
+label {
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+input {
+  background: #0d1428;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  color: var(--fg);
+  font: inherit;
+  padding: 0.6rem 0.7rem;
+}
+
+input:focus-visible, button:focus-visible {
+  outline: 2px solid var(--ok);
+  outline-offset: 2px;
+}
+
+.actions { display: flex; gap: 0.6rem; }
+
+button {
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: var(--ok);
+  color: #06120d;
+  font: inherit;
+  font-weight: 600;
+  padding: 0.55rem 1.1rem;
+  cursor: pointer;
+}
+
+button:disabled { opacity: 0.45; cursor: not-allowed; }
+
+button.ghost {
+  background: transparent;
+  border-color: var(--border);
+  color: var(--fg);
+}
+
+.notice {
+  min-height: 1.1rem;
+  margin: 0.75rem 0 0;
+  font-size: 0.85rem;
+  color: var(--bad);
+}
+
+.statusbar {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.dot {
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: var(--muted);
+}
+
+.dot.live { background: var(--warn); animation: pulse 1.2s ease-in-out infinite; }
+.dot.ok { background: var(--ok); }
+.dot.bad { background: var(--bad); }
+
+@keyframes pulse { 50% { opacity: 0.3; } }
+
+.cooldown { margin-left: auto; font-variant-numeric: tabular-nums; }
+
+.log {
+  margin: 0.85rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  font-size: 0.82rem;
+}
+
+.log:empty::before {
+  content: "Belum ada aktivitas.";
+  color: var(--muted);
+}
+
+.log li {
+  display: flex;
+  gap: 0.6rem;
+  padding: 0.28rem 0;
+  border-bottom: 1px dashed rgba(120, 140, 190, 0.16);
+}
+
+.log time { color: var(--muted); flex: none; }
+
+.log .badge { margin-left: auto; flex: none; font-weight: 700; }
+.log .badge.ok { color: var(--ok); }
+.log .badge.bad { color: var(--bad); }
+
+.log li.cycle { color: var(--warn); border-bottom-style: solid; }
+.log li.note { color: var(--muted); }
+
+.foot {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.72rem;
+  color: var(--muted);
+  padding-top: 0.35rem;
+}
